@@ -9,7 +9,7 @@
 <meta property="og:description" content="サブエージェントの定義ファイルを置いたのに、何も起きない。名前を呼んでも見つからない。動いたように見えても、返ってくる内容が薄い。どれも似ていますが、確認するところは同じではありません。この記事では、サブエージェントを一つ作り、名前を指定して呼び、結果を受け取るところまで進めます。">
 <meta property="og:type" content="article">
 
-<link rel="canonical" href="https://gamigamigamigami.github.io/a/claude-code-サブエージェントの作り方-呼ばれない-結果が返らないを直す/">
+
 
 <style>
 :root { color-scheme: light dark; --fg:#202420; --bg:#f7f5ef; --surface:#fffefb;
@@ -178,7 +178,7 @@ tbody tr:last-child td { border-bottom:0; }
 <a href="/privacy/">プライバシー</a>
 </nav></div></header>
 <main class="wrap" id="main">
-<nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> <span aria-hidden="true">/</span> 記事</nav><article><header class="article-head"><div class="card-top"><span class="badge">ClaudeCode</span><span class="badge price">無料公開 + note ¥500</span></div><h1>Claude Code サブエージェントの作り方｜呼ばれない・結果が返らないを直す</h1><p class="article-dek">サブエージェントの定義ファイルを置いたのに、何も起きない。名前を呼んでも見つからない。動いたように見えても、返ってくる内容が薄い。どれも似ていますが、確認するところは同じではありません。この記事では、サブエージェントを一つ作り、名前を指定して呼び、結果を受け取るところまで進めます。</p></header><div class="article-layout"><div class="article-body"><p>サブエージェントの定義ファイルを置いたのに、何も起きない。名前を呼んでも見つからない。動いたように見えても、返ってくる内容が薄い。どれも似ていますが、確認するところは同じではありません。</p>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> <span aria-hidden="true">/</span> 記事</nav><article><header class="article-head"><img class="article-hero" src="/img/Claude-Codeで仕事の80-自動化-月28-000ドル説の検証結果-imagegen.png" alt="Claude Code サブエージェントの作り方｜呼ばれない・結果が返らないを直す" fetchpriority="high"><div class="card-top"><span class="badge">ClaudeCode</span><span class="badge price">無料公開 + note ¥500</span></div><h1>Claude Code サブエージェントの作り方｜呼ばれない・結果が返らないを直す</h1><p class="article-dek">サブエージェントの定義ファイルを置いたのに、何も起きない。名前を呼んでも見つからない。動いたように見えても、返ってくる内容が薄い。どれも似ていますが、確認するところは同じではありません。この記事では、サブエージェントを一つ作り、名前を指定して呼び、結果を受け取るところまで進めます。</p></header><div class="article-layout"><div class="article-body"><p>サブエージェントの定義ファイルを置いたのに、何も起きない。名前を呼んでも見つからない。動いたように見えても、返ってくる内容が薄い。どれも似ていますが、確認するところは同じではありません。</p>
 <p>この記事では、サブエージェントを一つ作り、<strong>名前を指定して呼び、結果を受け取る</strong>ところまで進めます。自動委任や並列実行は、そのあとで構いません。まず一つを手動で動かしておくと、うまくいかないときも、どこを見直せばよいか分かります。</p>
 <p>すでに<code>.claude/agents/</code>へMarkdownファイルを置いた人も、同じ順番で確認します。「名指ししても見つからない」「名指しなら動くが自動で呼ばれない」「呼ばれるが空振りする」は、原因がそれぞれ違います。表示されるか、名前を指定すれば動くか、自動で選ばれるか、返ってきた内容を確かめられるか。この順で見ていきます。</p>
 <h2 id="この記事が扱うのは-動かないサブエージェントの直し方-まで">この記事が扱うのは「動かないサブエージェントの直し方」まで</h2>
@@ -210,12 +210,12 @@ tbody tr:last-child td { border-bottom:0; }
 <li><code>tools</code> の書き方：ツール名は正確な文字列で、大文字小文字も一致させる</li>
 <li><code>claude</code> コマンドから実行する：対話に左右されない確認方法</li>
 <li><code>tools</code> と <code>permissions</code> は別レイヤー：コマンド実行の許可が通らない理由</li>
-</ul><section class="cta" aria-label="noteで続きを読む"><p class="cta-label">CONTINUE ON NOTE</p><p>名指しで呼べない、自動委任されない、報告が薄い。ここからは、**そのまま保存できる最小の定義ファイル**を掲載します。実行コマンド、成功時の表示、症状ごとに直す行まで対応。CLIとVS Codeで結果が返るところまで、続きはnoteで確認できます。</p><a class="button" href="/go/n3b392d0668eb/">noteで続きを読む <span aria-hidden="true">→</span></a></section></div><aside class="article-side"><nav class="toc" aria-label="この記事の目次"><p class="toc-title">この記事の目次</p><ol><li><a href="#この記事が扱うのは-動かないサブエージェントの直し方-まで">この記事が扱うのは「動かないサブエージェントの直し方」まで</a></li><li><a href="#サブエージェントは-別の会話として動きます">サブエージェントは、別の会話として動きます</a></li><li><a href="#最初に使う4フィールドは-別々の役割を持っています">最初に使う4フィールドは、別々の役割を持っています</a></li><li><a href="#呼ばれない-空振りする-が起きる-仕組み上の理由">「呼ばれない」「空振りする」が起きる、仕組み上の理由</a></li></ol></nav><aside class="side-cta"><p>名指しで呼べない、自動委任されない、報告が薄い。ここからは、**そのまま保存できる最小の定義ファイル**を掲載します。実行コマンド、成功時の表示、症状ごとに直す行まで対応。CLIとVS Codeで結果が返るところまで、続きはnoteで確認できます。</p><a class="button" href="/go/n3b392d0668eb/">noteで続きを読む</a></aside></aside></div></article><div class="mobile-cta"><span>続きはnoteで読めます</span><a class="button" href="/go/n3b392d0668eb/">続きを読む</a></div>
+</ul><section class="cta" aria-label="noteで続きを読む"><p class="cta-label">CONTINUE ON NOTE</p><p>名指ししても呼ばれない。呼ばれてもファイルを読まない。結果がメインへ返らない。そのまま使える最小の定義ファイルと確認コマンドで、どこを直すべきか判定できます。自動委任だけ失敗する場合の`description`、内容が薄い場合の`tools`と依頼文まで、続きはnoteの有料記事です（¥500）。</p><a class="button" href="/go/n3b392d0668eb/">noteで続きを読む <span aria-hidden="true">→</span></a></section></div><aside class="article-side"><nav class="toc" aria-label="この記事の目次"><p class="toc-title">この記事の目次</p><ol><li><a href="#この記事が扱うのは-動かないサブエージェントの直し方-まで">この記事が扱うのは「動かないサブエージェントの直し方」まで</a></li><li><a href="#サブエージェントは-別の会話として動きます">サブエージェントは、別の会話として動きます</a></li><li><a href="#最初に使う4フィールドは-別々の役割を持っています">最初に使う4フィールドは、別々の役割を持っています</a></li><li><a href="#呼ばれない-空振りする-が起きる-仕組み上の理由">「呼ばれない」「空振りする」が起きる、仕組み上の理由</a></li></ol></nav><aside class="side-cta"><p>名指ししても呼ばれない。呼ばれてもファイルを読まない。結果がメインへ返らない。そのまま使える最小の定義ファイルと確認コマンドで、どこを直すべきか判定できます。自動委任だけ失敗する場合の`description`、内容が薄い場合の`tools`と依頼文まで、続きはnoteの有料記事です（¥500）。</p><a class="button" href="/go/n3b392d0668eb/">noteで続きを読む</a></aside></aside></div></article><div class="mobile-cta"><span>続きはnoteで読めます</span><a class="button" href="/go/n3b392d0668eb/">続きを読む</a></div>
 </main>
 <footer class="site-footer"><div class="footer-inner">
 <span>つくりながら書いています</span><span>テーマを限定せず、調べて書く。</span>
 <span><a href="/privacy/">プライバシー</a> · <a href="/terms/">利用条件</a></span>
 </div></footer>
-<img src="https://noteos-counter.gamigamigami.workers.dev/px?p=/a/claude-code-%E3%82%B5%E3%83%96%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9-%E5%91%BC%E3%81%B0%E3%82%8C%E3%81%AA%E3%81%84-%E7%B5%90%E6%9E%9C%E3%81%8C%E8%BF%94%E3%82%89%E3%81%AA%E3%81%84%E3%82%92%E7%9B%B4%E3%81%99/" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<!-- アクセス解析は未設定 -->
 </body>
 </html>

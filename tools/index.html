@@ -192,8 +192,8 @@ fetch('./latest-articles.json').then(r=>r.json()).then(d=>{
   const arts = d.articles || [];
   if(!arts.length){ el.innerHTML = '<div class="card"><p>noteで最新記事を公開中です。</p></div>'; return; }
   el.innerHTML = arts.map(a => `<article class="card">
-    <div><span class="tag tag-free">note 検証記事</span><h3 style="font-size:15px">${a.title.replace(/</g,'&lt;')}</h3></div>
-    <div class="card-foot"><span>${a.updated} ・ ${a.pv} PV</span><a href="${a.url}" target="_blank" rel="noopener">記事を読む →</a></div>
+    <div><span class="tag tag-free">${a.price > 0 ? '有料note ¥'+a.price : 'note 無料記事'}</span><h3 style="font-size:15px">${a.title.replace(/</g,'&lt;')}</h3></div>
+    <div class="card-foot"><span>${a.updated}</span><a href="${a.url}" target="_blank" rel="noopener">記事を読む →</a></div>
   </article>`).join('');
 }).catch(()=>{});
 </script>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副業・FX・仮想通貨 確定申告＆節税シミュレーター（2026-2027最新）</title>
+<meta name="description" content="会社員の副業・FX・仮想通貨・バイナリーオプションの確定申告要否（20万円ルール）、住民税、青色申告65万円控除、マイクロ法人節税額を10秒で無料試算。">
+<style>
+:root { --bg:#0b101b; --card:#121a2b; --card2:#182338; --bd:#25344f; --tx:#e6edf7; --mu:#8ea0bd; --ac:#38bdf8; --gr:#22c55e; --am:#f59e0b; --rd:#ef4444; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--tx); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif; line-height:1.5; }
+.wrap { max-width:920px; margin:0 auto; padding:20px 14px 48px; }
+h1 { font-size:22px; margin:0 0 6px; }
+.sub { color:var(--mu); font-size:13px; margin-bottom:18px; }
+.grid { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:680px) { .grid { grid-template-columns:1fr; } }
+.card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:16px; }
+label { display:block; font-size:12px; color:var(--mu); margin:10px 0 4px; }
+input[type=number] { width:100%; background:var(--card2); border:1px solid var(--bd); color:var(--tx); border-radius:8px; padding:10px 12px; font-size:16px; }
+.kpi { background:var(--card2); border:1px solid var(--bd); border-radius:10px; padding:12px; margin-bottom:10px; }
+.kpi-l { font-size:11px; color:var(--mu); }
+.kpi-v { font-size:22px; font-weight:700; margin-top:2px; }
+.gr { color:var(--gr); } .am { color:var(--am); } .rd { color:var(--rd); } .ac { color:var(--ac); }
+.badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; margin-bottom:8px; }
+.badge.rd { background:rgba(239,68,68,0.16); border:1px solid var(--rd); }
+.badge.am { background:rgba(245,158,11,0.16); border:1px solid var(--am); }
+.badge.gr { background:rgba(34,197,94,0.16); border:1px solid var(--gr); }
+.cta-grid { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:14px; }
+@media (max-width:680px) { .cta-grid { grid-template-columns:1fr; } }
+.cta { display:block; text-decoration:none; color:var(--tx); background:var(--card2); border:1px solid var(--ac); border-radius:10px; padding:12px 14px; transition:transform 0.1s; }
+.cta:hover { transform:translateY(-2px); background:#1d2b44; }
+.cta strong { display:block; font-size:14px; color:var(--ac); margin-bottom:3px; }
+.cta span { font-size:12px; color:var(--mu); }
+.note { font-size:11px; color:var(--mu); margin-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧮 副業・FX・仮想通貨 確定申告＆節税シミュレーター</h1>
+  <div class="sub">20万円ルール（所得税・住民税）の自動判定 ＋ 青色申告・マイクロ法人による年間節税額を10秒で試算（登録不要・無料）</div>
+
+  <div class="grid">
+    <div class="card">
+      <strong style="font-size:15px">① 年間の収入・利益を入力（万円）</strong>
+      <label>本業の給与年収（万円）</label>
+      <input id="sal" type="number" value="500" min="0" step="10" oninput="calc()">
+      <label>副業・仮想通貨・BOなどの利益（総合課税・万円）</label>
+      <input id="misc" type="number" value="60" min="0" step="5" oninput="calc()">
+      <label>国内FX・CFDの利益（分離課税20.315%・万円）</label>
+      <input id="fx" type="number" value="40" min="0" step="5" oninput="calc()">
+      <label>経費（PC・通信費・サーバー・書籍など・万円）</label>
+      <input id="exp" type="number" value="15" min="0" step="1" oninput="calc()">
+    </div>
+
+    <div class="card">
+      <strong style="font-size:15px">② 判定結果 ＆ 概算税額</strong>
+      <div style="margin-top:10px" id="verdict"></div>
+      <div class="kpi"><div class="kpi-l">追加でかかる概算税金（所得税＋住民税＋FX分離課税）</div><div class="kpi-v rd" id="tax-tot">—</div></div>
+      <div class="kpi"><div class="kpi-l">副業・投資の税引後リアル手取り</div><div class="kpi-v gr" id="net-take">—</div></div>
+      <div class="kpi"><div class="kpi-l">青色申告（65万円控除）を使った場合の年間節税メリット目安</div><div class="kpi-v ac" id="blue-save">—</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <strong style="font-size:15px">🚀 確定申告を半日で終わらせる・手取りを増やす公式ツール（PR）</strong>
+    <div class="cta-grid">
+      <a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BA758+ANF6CY+4JGQ+BX3J6" target="_blank" rel="nofollow noopener">
+        <strong>マネーフォワード クラウド確定申告 →</strong>
+        <span>銀行・クレカ・証券口座を自動連携して仕訳を自動化。副業・投資家人気No.1</span>
+      </a>
+      <a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BA758+AEHOAA+3SPO+9FDXOI" target="_blank" rel="nofollow noopener">
+        <strong>freee会計（初めてでも質問に答えるだけ）→</strong>
+        <span>簿記知識ゼロでもスマホ・PCから最短で青色申告・e-Tax提出まで完結</span>
+      </a>
+      <a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BA758+7X6NJM+35XE+609HU" target="_blank" rel="nofollow noopener">
+        <strong>弥生シリーズ（売上実績No.1・無料プランあり）→</strong>
+        <span>3人に2人が使う定番会計ソフト。白色申告はずっと無料、青色も初年度0円</span>
+      </a>
+      <a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BA758+B0IPO2+5WBM+5YJRM" target="_blank" rel="nofollow noopener">
+        <strong>最安マイクロ法人パッケージ（年利益300万円〜向け）→</strong>
+        <span>社会保険料・所得税の最適化で手取りを大幅アップしたい個人事業主向け</span>
+      </a>
+    </div>
+    <div class="note">※ 本ツールは一般的な税率（所得税累進税率＋住民税10%＋FX分離課税20.315%）に基づく概算シミュレーションです。正確な申告額は会計ソフトまたは税理士・国税庁e-Taxにてご確認ください。</div>
+  </div>
+</div>
+<script>
+function marginalRate(taxableMan) {
+  if (taxableMan <= 195) return 0.05;
+  if (taxableMan <= 330) return 0.10;
+  if (taxableMan <= 695) return 0.20;
+  if (taxableMan <= 900) return 0.23;
+  if (taxableMan <= 1800) return 0.33;
+  if (taxableMan <= 4000) return 0.40;
+  return 0.45;
+}
+function calc() {
+  const sal = Math.max(0, Number(document.getElementById('sal').value || 0));
+  const misc = Math.max(0, Number(document.getElementById('misc').value || 0));
+  const fx = Math.max(0, Number(document.getElementById('fx').value || 0));
+  const exp = Math.max(0, Number(document.getElementById('exp').value || 0));
+
+  const netMisc = Math.max(0, misc - exp);
+  const sideTotal = netMisc + fx;
+  const approxSalTaxable = Math.max(0, sal * 0.65 - 48);
+  const mRate = marginalRate(approxSalTaxable + netMisc);
+  const miscTax = netMisc * (mRate * 1.021 + 0.10);
+  const fxTax = fx * 0.20315;
+  const totalTax = miscTax + fxTax;
+  const netTake = Math.max(0, sideTotal - totalTax);
+  const blueSave = Math.min(netMisc, 65) * (mRate * 1.021 + 0.10);
+
+  let vHtml = '';
+  if (sideTotal > 20) {
+    vHtml = '<span class="badge rd">確定申告が必要です（所得20万円超）</span><div class="sub" style="margin:0 0 8px">所得税の確定申告＋住民税の申告が必要です。経費と青色申告の活用で手取りが大きく変わります。</div>';
+  } else if (sideTotal > 0) {
+    vHtml = '<span class="badge am">所得税は申告不要だが「住民税の申告」が必要</span><div class="sub" style="margin:0 0 8px">20万円以下ルールは所得税のみ！住民税の申告漏れに注意してください。</div>';
+  } else {
+    vHtml = '<span class="badge gr">追加の確定申告は不要です</span>';
+  }
+  document.getElementById('verdict').innerHTML = vHtml;
+  document.getElementById('tax-tot').textContent = `約 ¥${Math.round(totalTax * 10000).toLocaleString()}`;
+  document.getElementById('net-take').textContent = `約 ¥${Math.round(netTake * 10000).toLocaleString()}`;
+  document.getElementById('blue-save').textContent = `最大 約 ¥${Math.round(blueSave * 10000).toLocaleString()} / 年`;
+}
+calc();
+</script>
+</body>
+</html>

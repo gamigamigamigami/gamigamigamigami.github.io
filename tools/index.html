@@ -62,6 +62,7 @@
   <nav class="nav">
     <a class="brand" href="./"><span class="visor"></span> AI Creator OS</a>
     <div class="nav-links">
+      <a href="./ai-tools-compare.html">AIツール比較</a>
       <a href="./quant-db.html">クオンツ戦略DB</a>
       <a href="./compound-tax-pro.html">複利＆手残り診断</a>
       <a href="./prompt-library.html">AI自動化プロンプト集</a>
@@ -82,9 +83,9 @@
   </section>
 
   <section class="stats">
-    <div class="stat"><div class="v">93本</div><div class="k">3分割OOS突破・非個別株戦略</div></div>
-    <div class="stat"><div class="v">10年</div><div class="k">厳格バックテスト検証期間</div></div>
-    <div class="stat"><div class="v">6ツール</div><div class="k">ブラウザ即利用・登録不要</div></div>
+    <div class="stat"><div class="v" id="st-strat">93本</div><div class="k">3分割OOS突破・非個別株戦略</div></div>
+    <div class="stat"><div class="v" id="st-art">42本+</div><div class="k">公開中の検証記事（毎週自動更新）</div></div>
+    <div class="stat"><div class="v" id="st-tools">7ツール</div><div class="k">AI・副業・トレード無料ツール</div></div>
     <div class="stat"><div class="v">¥980/月</div><div class="k">Pro全機能アンロック（いつでも解約可）</div></div>
   </section>
 
@@ -118,33 +119,36 @@
     </article>
   </section>
 
-  <div class="sec-title">🛠️ 副業・比較データベース（すべて無料）</div>
+  <div class="sec-title">🛠️ AI・副業・暮らしの無料ツール＆比較DB</div>
   <section class="grid">
     <article class="card">
       <div>
+        <span class="tag tag-new">NEW・非トレード人気</span>
+        <h3>🤖 主要AIツール料金・用途別 おすすめ診断</h3>
+        <p>ChatGPT・Claude・Gemini・Perplexity・Cursor・Canva等を料金・無料枠・目的別に1タップ診断。</p>
+      </div>
+      <div class="card-foot"><span>10秒診断つき</span><a href="./ai-tools-compare.html">開く →</a></div>
+    </article>
+    <article class="card">
+      <div>
         <span class="tag tag-free">無料ツール</span>
-        <h3>🧾 副業・FX・仮想通貨 確定申告シミュレーター</h3>
-        <p>給与所得＋副業＋FX/暗号資産の合算税額と青色申告65万円控除の節税効果を10秒試算。</p>
+        <h3>🧾 副業・確定申告シミュレーター</h3>
+        <p>給与所得＋副業＋投資の合算税額と青色申告65万円控除の節税効果を10秒試算。</p>
       </div>
       <div class="card-foot"><span>登録不要</span><a href="../tax-sim.html">開く →</a></div>
     </article>
     <article class="card">
       <div>
         <span class="tag tag-free">比較DB</span>
-        <h3>💻 クラウド会計ソフト徹底比較DB</h3>
-        <p>freee・マネーフォワード・弥生など個人事業主・副業向け会計ソフトを料金・自動仕訳・サポートで横比較。</p>
+        <h3>💻 クラウド会計＆IT転職 比較データベース</h3>
+        <p>freee・マネーフォワード・弥生など会計ソフト比較と、IT・ハイクラス転職エージェント比較DB。</p>
       </div>
-      <div class="card-foot"><span>最新料金反映</span><a href="./kaikei-compare.html">開く →</a></div>
-    </article>
-    <article class="card">
-      <div>
-        <span class="tag tag-free">比較DB</span>
-        <h3>🚀 IT・ハイクラス転職サービス比較DB</h3>
-        <p>年収アップ・リモートワーク・エンジニア向けエージェントを強み別に比較。</p>
-      </div>
-      <div class="card-foot"><span>条件フィルタ付</span><a href="./tenshoku-compare.html">開く →</a></div>
+      <div class="card-foot"><a href="./kaikei-compare.html">会計比較 →</a><a href="./tenshoku-compare.html">転職比較 →</a></div>
     </article>
   </section>
+
+  <div class="sec-title">📰 最新の検証記事・AI自動化ログ（毎週自動更新）</div>
+  <section class="grid" id="latest-articles"><div class="card"><p>最新記事を読み込み中...</p></div></section>
 
   <section class="pricing">
     <div>
@@ -167,7 +171,7 @@
   </section>
 
   <footer>
-    <div>© 2026 AI Creator OS — 本サイトはシステム開発・データ検証の情報提供であり、特定の投資助言・勧誘を行うものではありません。</div>
+    <div>© 2026 AI Creator OS <span id="st-upd"></span> — 本サイトはシステム開発・データ検証の情報提供であり、特定の投資助言・勧誘を行うものではありません。</div>
     <div style="display:flex;gap:14px">
       <a href="https://x.com/creatoros_logs" target="_blank" rel="noopener">X</a>
       <a href="https://www.youtube.com/channel/UCX3GDxpQrLSKIK9RuKW9usQ" target="_blank" rel="noopener">YouTube</a>
@@ -176,5 +180,22 @@
     </div>
   </footer>
 </div>
+<script>
+fetch('./live-stats.json').then(r=>r.json()).then(s=>{
+  if(s.total_strategies) document.getElementById('st-strat').textContent = s.total_strategies + '本';
+  if(s.published_articles) document.getElementById('st-art').textContent = s.published_articles + '本+';
+  if(s.tool_count) document.getElementById('st-tools').textContent = s.tool_count + 'ツール';
+  if(s.updated_jst) document.getElementById('st-upd').textContent = '（最終自動更新: ' + s.updated_jst + '）';
+}).catch(()=>{});
+fetch('./latest-articles.json').then(r=>r.json()).then(d=>{
+  const el = document.getElementById('latest-articles');
+  const arts = d.articles || [];
+  if(!arts.length){ el.innerHTML = '<div class="card"><p>noteで最新記事を公開中です。</p></div>'; return; }
+  el.innerHTML = arts.map(a => `<article class="card">
+    <div><span class="tag tag-free">note 検証記事</span><h3 style="font-size:15px">${a.title.replace(/</g,'&lt;')}</h3></div>
+    <div class="card-foot"><span>${a.updated} ・ ${a.pv} PV</span><a href="${a.url}" target="_blank" rel="noopener">記事を読む →</a></div>
+  </article>`).join('');
+}).catch(()=>{});
+</script>
 </body>
 </html>

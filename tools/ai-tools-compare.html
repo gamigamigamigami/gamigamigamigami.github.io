@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>主要AIツール料金・機能・用途別 徹底比較＆おすすめ診断｜AI Creator OS</title>
+<meta name="description" content="ChatGPT・Claude・Gemini・Perplexity・Cursor・Notion AI・Canva等を料金・無料枠・用途別に一発比較。あなたに最適なAIツールを10秒で診断。" />
+<style>
+  :root{--bg:#0b0f19;--card:#111827;--border:#1f2937;--red:#ef231a;--cyan:#38bdf8;--green:#22c55e;--amber:#f59e0b;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 72px}
+  a.back{color:var(--cyan);text-decoration:none;font-size:13px;font-weight:700}
+  h1{margin:12px 0 8px;font-size:clamp(22px,3.5vw,32px)}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .quiz{background:linear-gradient(135deg,#111827,#0f172a);border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:18px 20px;margin-bottom:20px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:8px 14px;border-radius:999px;background:#0b0f19;border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+  .chip.active{background:var(--red);color:#fff;border-color:var(--red)}
+  .rec{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);font-size:13.5px}
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+  th{color:var(--muted);background:rgba(255,255,255,.02);white-space:nowrap}
+  .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(56,189,248,.14);color:#7dd3fc}
+  .free-yes{color:var(--green);font-weight:700}
+  .cta{margin-top:24px;background:var(--card);border:1px solid rgba(239,35,26,.4);border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn{padding:11px 18px;border-radius:10px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← AI Creator OS ポータルへ戻る</a>
+  <h1>🤖 主要AIツール料金・機能・用途別 徹底比較＆おすすめ診断</h1>
+  <p class="sub">「結局どのAIに課金すればいいの？」を用途・月額・無料枠・日本語精度で横比較。下の目的ボタンをタップすると最適な組み合わせを即診断します。</p>
+
+  <div class="quiz">
+    <strong style="font-size:14px">🎯 あなたの目的に合うAIを1タップ診断</strong>
+    <div class="chips">
+      <button class="chip active" data-use="ALL">すべて比較</button>
+      <button class="chip" data-use="自動化">副業・自動化・コード</button>
+      <button class="chip" data-use="文章">ブログ・note・SNS執筆</button>
+      <button class="chip" data-use="リサーチ">最新ニュース・調べ物</button>
+      <button class="chip" data-use="デザイン">画像・スライド・動画</button>
+      <button class="chip" data-use="無料">まず無料で始めたい</button>
+    </div>
+    <div class="rec" id="rec"></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>AIツール</th><th>得意分野</th><th>無料枠</th><th>有料プラン目安</th><th>強み・向いている人</th></tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong>💡 これらのAIを24時間自動で働かせる「コピペ用プロンプト集」公開中</strong>
+      <div style="color:var(--muted);font-size:13px;margin-top:3px">X図解・有料note・比較サイト自動化の設計図を無料で試せます。</div>
+    </div>
+    <a class="btn" href="./prompt-library.html">プロンプト集を見る →</a>
+  </div>
+</div>
+
+<script>
+const TOOLS = [
+  {name:"Claude (Pro / Claude Code)",uses:["自動化","文章"],cat:"文章・自動化",free:"あり",price:"$20/月〜",note:"自然な日本語ライティングと長文設計・エージェント自動化で頭一つ抜けた精度"},
+  {name:"Gemini (Google AI)",uses:["リサーチ","自動化","無料"],cat:"万能・Google連携",free:"充実",price:"¥2,900/月〜",note:"超長文コンテキスト＋Google検索・Workspace連携が強力。無料API枠も優秀"},
+  {name:"ChatGPT (Plus)",uses:["文章","デザイン","無料"],cat:"万能スタンダード",free:"あり",price:"$20/月〜",note:"音声会話・画像生成・データ分析まで1つで何でもこなす最初の1本に最適"},
+  {name:"Perplexity",uses:["リサーチ","無料"],cat:"一次情報リサーチ",free:"あり",price:"$20/月〜",note:"出典URL付きで最新ニュース・論文・比較情報を爆速収集。検索代替の筆頭"},
+  {name:"Cursor / Antigravity",uses:["自動化"],cat:"AI開発・自動構築",free:"あり",price:"$20/月〜",note:"非エンジニアでも指示だけでWebツール・自動投稿・分析スクリプトを丸ごと実装"},
+  {name:"Canva (Magic Studio)",uses:["デザイン","無料"],cat:"サムネ・図解・動画",free:"充実",price:"¥1,180/月〜",note:"X図解・YouTubeサムネ・Shorts編集をテンプレ量産。SNS運用の必須ツール"},
+  {name:"Notion AI",uses:["文章","リサーチ"],cat:"知識管理・DB",free:"お試し",price:"$10/月〜",note:"メモ・議事録・案件管理を1箇所に集約しAIで自動要約・タスク化"},
+  {name:"NotebookLM",uses:["リサーチ","文章","無料"],cat:"資料要約・音声化",free:"完全無料",price:"¥0",note:"PDFやWeb記事を放り込むだけで誤情報ゼロの要約・ポッドキャスト解説を自動生成"}
+];
+const REC_TEXT = {
+  ALL: "迷ったら <strong>「無料Gemini / NotebookLM ＋ Claude or ChatGPT（1本だけ課金）」</strong> の2刀流が最もコスパ良く、文章・リサーチ・自動化を全部カバーできます。",
+  自動化: "🏆 おすすめ：<strong>Claude Code / Antigravity ＋ 無料Gemini API</strong>。毎朝の自動収集・記事執筆・ツール構築まで24時間放置で回せます。",
+  文章: "🏆 おすすめ：<strong>Claude（自然な日本語）＋ NotebookLM（一次情報整理）</strong>。AI臭さを消した売れるnote・SNS記事作成に最強です。",
+  リサーチ: "🏆 おすすめ：<strong>Perplexity ＋ NotebookLM（無料）</strong>。出典URL付きで裏取りできるため、誤情報リスクを最小化できます。",
+  デザイン: "🏆 おすすめ：<strong>Canva ＋ ChatGPT画像生成</strong>。X 4枚図解・YouTubeサムネ・note見出し画像を5分で量産できます。",
+  無料: "🏆 おすすめ：<strong>NotebookLM（完全無料）＋ Gemini無料枠 ＋ Canva無料枠</strong>。月額0円のまま副業・情報発信の土台を全部作れます。"
+};
+let cur = "ALL";
+function render(){
+  document.getElementById("rec").innerHTML = REC_TEXT[cur];
+  const rows = TOOLS.filter(t => cur==="ALL" || t.uses.includes(cur));
+  document.getElementById("tb").innerHTML = rows.map(t =>
+    `<tr><td><strong>${t.name}</strong></td><td><span class="badge">${t.cat}</span></td><td class="free-yes">${t.free}</td><td style="white-space:nowrap">${t.price}</td><td>${t.note}</td></tr>`
+  ).join("");
+}
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); cur = b.dataset.use; render();
+}));
+render();
+</script>
+</body>
+</html>

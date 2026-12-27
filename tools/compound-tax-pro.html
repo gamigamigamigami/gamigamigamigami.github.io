@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>5年複利＆手残り最大化シミュレーター｜AI Creator OS</title>
+<style>
+  :root{--bg:#0b0f19;--card:#111827;--border:#1f2937;--red:#ef231a;--cyan:#38bdf8;--green:#22c55e;--amber:#f59e0b;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 72px}
+  a.back{color:var(--cyan);text-decoration:none;font-size:13px;font-weight:700}
+  h1{margin:12px 0 8px;font-size:clamp(22px,3.5vw,32px)}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:20px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+  label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px;font-weight:700}
+  input[type=number],input[type=range]{width:100%}
+  input[type=number]{padding:10px 12px;border-radius:10px;background:#0b0f19;border:1px solid var(--border);color:#fff;font-size:15px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:600px){.kpis{grid-template-columns:1fr}}
+  .kpi{background:#0b0f19;border:1px solid var(--border);border-radius:12px;padding:14px}
+  .kpi .k{font-size:11px;color:var(--muted)}
+  .kpi .v{font-size:21px;font-weight:800;margin-top:4px}
+  .v.green{color:var(--green)} .v.cyan{color:var(--cyan)} .v.amber{color:var(--amber)}
+  .diag{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);border-radius:12px;padding:14px;font-size:13.5px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer;font-size:13px;text-decoration:none}
+  .btn-csv{background:rgba(56,189,248,.16);color:#7dd3fc}
+  .btn-pro{background:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← AI Creator OS ポータルへ戻る</a>
+  <h1>📈 5年複利＆手残り最大化シミュレーター</h1>
+  <p class="sub">初期元本・想定月利・毎月の追加投資から5年間の資産推移を計算し、国内FX/CFD（申告分離 20.315%）と暗号資産/BO（雑所得・累進課税）の<strong>税引後手残り差</strong>と<strong>法人化ライン</strong>を一撃診断します。</p>
+
+  <div class="grid">
+    <div class="card">
+      <strong style="font-size:15px">⚙️ 条件を入力</strong>
+      <label>初期元本（万円）</label>
+      <input id="init" type="number" value="15" min="1" max="5000" />
+      <label>想定月利（%）：<span id="rateLbl" style="color:#fff">8.0%</span></label>
+      <input id="rate" type="range" min="1" max="25" step="0.5" value="8" />
+      <label>毎月の追加積立（万円）</label>
+      <input id="add" type="number" value="3" min="0" max="500" />
+      <label>給与など他の課税所得（万円）</label>
+      <input id="salary" type="number" value="400" min="0" max="3000" />
+      <div class="btn-row">
+        <button class="btn btn-csv" onclick="exportCSV()">📥 CSVで書き出す</button>
+        <a class="btn btn-pro" href="https://buy.stripe.com/eVq14o6zneOM95X1po7EQ00" target="_blank" rel="noopener">Proで全戦略を見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><div class="k">5年後 資産（申告分離 20.315%）</div><div class="v green" id="kSep">—</div></div>
+        <div class="kpi"><div class="k">5年後 資産（雑所得 累進課税）</div><div class="v amber" id="kMisc">—</div></div>
+        <div class="kpi"><div class="k">5年間の税制差（手残り増加額）</div><div class="v cyan" id="kDiff">—</div></div>
+      </div>
+      <div id="chart"></div>
+      <div class="diag" id="diag"></div>
+      <table>
+        <thead><tr><th>年次</th><th>年間利益(税前)</th><th>申告分離(手残)</th><th>雑所得(手残)</th><th>差額</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+let lastRows = [];
+function calcMiscTax(baseInc, gain){
+  // Simplified Japan progressive income + 10% resident tax on incremental gain
+  const brackets = [[195,0.15],[330,0.20],[695,0.30],[900,0.33],[1800,0.43],[4000,0.50],[1e9,0.55]];
+  function taxOf(x){
+    let t = 0, prev = 0;
+    for(const [lim, r] of brackets){
+      if(x <= prev) break;
+      t += (Math.min(x, lim) - prev) * r;
+      prev = lim;
+    }
+    return t;
+  }
+  return Math.max(0, taxOf(baseInc + gain) - taxOf(baseInc));
+}
+function yen(man){ return Math.round(man).toLocaleString() + "万円"; }
+function run(){
+  const init = Math.max(1, Number(document.getElementById("init").value)||10);
+  const r = Number(document.getElementById("rate").value)/100;
+  const add = Math.max(0, Number(document.getElementById("add").value)||0);
+  const sal = Math.max(0, Number(document.getElementById("salary").value)||0);
+  document.getElementById("rateLbl").textContent = (r*100).toFixed(1) + "%";
+
+  let eqSep = init, eqMisc = init;
+  lastRows = [];
+  for(let y=1; y<=5; y++){
+    let gainSep = 0, gainMisc = 0;
+    for(let m=1; m<=12; m++){
+      const g1 = eqSep * r; eqSep += g1 + add; gainSep += g1;
+      const g2 = eqMisc * r; eqMisc += g2 + add; gainMisc += g2;
+    }
+    const taxSep = gainSep * 0.20315;
+    const taxMisc = calcMiscTax(sal, gainMisc);
+    eqSep -= taxSep; eqMisc -= taxMisc;
+    lastRows.push({y, gain:gainSep, eqSep, eqMisc, diff:eqSep - eqMisc, taxDiff:taxMisc - taxSep});
+  }
+  const f = lastRows[4];
+  document.getElementById("kSep").textContent = yen(f.eqSep);
+  document.getElementById("kMisc").textContent = yen(f.eqMisc);
+  document.getElementById("kDiff").textContent = "+" + yen(f.diff);
+
+  // Clean SVG bar chart
+  const maxV = Math.max(10, ...lastRows.map(x => Math.max(x.eqSep, x.eqMisc)));
+  const bars = lastRows.map((x, i) => {
+    const h1 = Math.max(4, Math.round((x.eqSep/maxV)*130));
+    const h2 = Math.max(4, Math.round((x.eqMisc/maxV)*130));
+    const gx = 30 + i * 115;
+    return `<g>
+      <rect x="${gx}" y="${150-h1}" width="32" height="${h1}" rx="4" fill="#22c55e"/>
+      <rect x="${gx+36}" y="${150-h2}" width="32" height="${h2}" rx="4" fill="#f59e0b"/>
+      <text x="${gx+34}" y="170" fill="#94a3b8" font-size="12" text-anchor="middle">${x.y}年目</text>
+    </g>`;
+  }).join("");
+  document.getElementById("chart").innerHTML = `<svg viewBox="0 0 600 182" style="width:100%;height:auto;background:#0b0f19;border-radius:10px;border:1px solid #1f2937">${bars}</svg>`;
+
+  const yr3Gain = lastRows[2].gain;
+  const corpMsg = yr3Gain >= 500
+    ? `💡 <strong>診断結果：</strong>3年目に年間利益が <strong>${yen(yr3Gain)}</strong> に到達します。暗号資産・BO比率が高い場合は<strong>国内FX/CFD（20.315%）への資金シフト＋法人化（実効税率約25〜30%）</strong>の検討ラインです。`
+    : `💡 <strong>診断結果：</strong>まずは個人口座（青色申告＋国内FX/CFD 20.315%中心）で種銭を増やすのが最も手残りが多くなります。`;
+  document.getElementById("diag").innerHTML = corpMsg;
+
+  document.getElementById("rows").innerHTML = lastRows.map(x =>
+    `<tr><td>${x.y}年目</td><td>${yen(x.gain)}</td><td style="color:#22c55e;font-weight:700">${yen(x.eqSep)}</td><td style="color:#f59e0b">${yen(x.eqMisc)}</td><td style="color:#38bdf8">+${yen(x.diff)}</td></tr>`
+  ).join("");
+}
+function exportCSV(){
+  const csv = ["年次,年間利益(万円),申告分離_残高(万円),雑所得_残高(万円),差額(万円)", ...lastRows.map(x => `${x.y},${x.gain.toFixed(1)},${x.eqSep.toFixed(1)},${x.eqMisc.toFixed(1)},${x.diff.toFixed(1)}`)].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"}));
+  a.download = "ai_creator_os_5y_sim.csv"; a.click();
+}
+["init","rate","add","salary"].forEach(id => document.getElementById(id).addEventListener("input", run));
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>10年検証クオンツ戦略データベース｜AI Creator OS</title>
+<style>
+  :root{--bg:#0b0f19;--card:#111827;--border:#1f2937;--red:#ef231a;--blue:#6b8cae;--cyan:#38bdf8;--green:#22c55e;--amber:#f59e0b;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 16px 72px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .back{color:var(--cyan);text-decoration:none;font-size:13px;font-weight:700}
+  h1{margin:0 0 8px;font-size:clamp(22px,3.5vw,32px)}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .chip{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+  .chip.active{background:var(--red);color:#fff;border-color:var(--red)}
+  input.search{flex:1;min-width:200px;padding:9px 14px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:#fff;font-size:14px}
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+  th{color:var(--muted);font-weight:700;background:rgba(255,255,255,.02)}
+  .pf{font-weight:800;color:var(--green)}
+  .short{color:#f87171;font-weight:700}
+  .long{color:#60a5fa;font-weight:700}
+  .dn{color:#c084fc;font-weight:700}
+  .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(56,189,248,.14);color:#7dd3fc}
+  .blur{filter:blur(4px);user-select:none}
+  .cta-bar{margin-top:22px;background:linear-gradient(135deg,#111827,#1e1b4b);border:1px solid rgba(239,35,26,.45);border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← AI Creator OS ポータルへ戻る</a>
+    <span class="badge">Gate #2 厳格基準：3分割OOS全通過（全期間 PF ≥ 1.15）・個別株ゼロ</span>
+  </div>
+  <h1>📊 10年検証クオンツ戦略データベース（精鋭抜粋）</h1>
+  <p class="sub">全93本の非個別株戦略のうち、代表的な精鋭20本を一覧公開。上位6本はロジック全文を無料公開しています（Proプランで全93本の詳細ルール＆パラメータを解放）。</p>
+
+  <div class="controls">
+    <button class="chip active" data-cat="ALL">すべて</button>
+    <button class="chip" data-cat="指数">日米欧指数</button>
+    <button class="chip" data-cat="コモディティ">金・銀・原油・ガス</button>
+    <button class="chip" data-cat="仮想通貨">仮想通貨</button>
+    <button class="chip" data-cat="1h日中">1h日中セッション</button>
+    <button class="chip" data-cat="デルタ中立">デルタ中立</button>
+    <input class="search" id="q" placeholder="銘柄・戦略名・キーワードで絞り込み（例: GOLD, SHORT, FOMC, VRP）..." />
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>資産クラス</th><th>対象</th><th>方向</th><th>戦略名</th><th>検証</th><th>回数 N</th><th>勝率</th><th>PF</th><th>3分割OOS</th><th>エントリー/決済ルール</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="cta-bar">
+    <div>
+      <strong style="font-size:16px">🔒 全93戦略の完全ロジック・設定パラメータ・毎週の新規検証結果を見る</strong>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px">AI Creator OS Pro（月額¥980・いつでも解約OK）ですべてのロックが解除されます。</div>
+    </div>
+    <a class="btn" href="https://buy.stripe.com/eVq14o6zneOM95X1po7EQ00" target="_blank" rel="noopener">Proで全93戦略を解放 →</a>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {cat:"デルタ中立",sym:"BTC/ETH/SOL等5銘柄",dir:"DN",name:"dn_core5_always_on",span:"2年(20bp込)",n:"常時",wr:"—",pf:"SR 12.76",sp:"最大DD 0.64%",rule:"現物/先物デルタニュートラルでプラスFunding Rateを常時回収（方向性リスクほぼゼロ）",free:true},
+  {cat:"仮想通貨",sym:"SOL_JPY",dir:"LONG",name:"sol_fng_greed70_h14d",span:"7年日足",n:60,wr:"60.0%",pf:"4.07",sp:"[7.94, 2.36, 1.36]",rule:"Crypto Fear & Greed指数 ≥ 70（強気モメンタム継続）で14日保有",free:true},
+  {cat:"コモディティ",sym:"XAUUSD(金)",dir:"LONG",name:"gold_double7s_ma200",span:"10年日足",n:86,wr:"73.3%",pf:"2.84",sp:"[4.62, 1.63, 3.43]",rule:"終値 > MA200 かつ 7日最安値更新で買い → 7日最高値更新で動的決済（Double 7s）",free:true},
+  {cat:"1h日中",sym:"XAGUSD(銀)",dir:"LONG",name:"silver_btc_3h_up250_h8h",span:"2年1h足",n:57,wr:"63.2%",pf:"2.61",sp:"[1.62, 5.64, 1.65]",rule:"BTC 3時間リターン ≥ +250bp（流動性波及）→ 銀を8時間買い保有",free:true},
+  {cat:"仮想通貨",sym:"BTC_JPY",dir:"LONG",name:"btc_vrp_spread9_h10d",span:"10年日足",n:78,wr:"60.3%",pf:"2.45",sp:"[2.44, 2.68, 2.08]",rule:"VIX − SPX 20日実現ボラ ≥ 9.0（IV割高・恐怖剥落キャリー）で10営業日買い",free:true},
+  {cat:"指数",sym:"DE40.I(DAX)",dir:"LONG",name:"dax_tlt_rally12_h10d",span:"10年日足",n:87,wr:"62.1%",pf:"2.33",sp:"[1.86, 2.46, 2.99]",rule:"米長期債ETF TLT が1日で+1.2%超急騰（金利低下ショック）→ 独DAXを10営業日買い",free:true},
+  {cat:"1h日中",sym:"USNAS100.I",dir:"LONG",name:"ndx_spx_3h_dn100_mr_h12h",span:"2年1h足",n:53,wr:"66.0%",pf:"2.44",sp:"[3.39, 2.46, 1.37]",rule:"US500 3時間急落 ≤ -100bp → USNAS100 12時間押し目買い（Proで詳細フィルタ公開）",free:false},
+  {cat:"1h日中",sym:"USNAS100.I",dir:"LONG",name:"ndx_h07_drop40_mr_h4h",span:"2年1h足",n:59,wr:"55.9%",pf:"2.26",sp:"[2.99, 1.40, 2.32]",rule:"07:00 UTC（欧州開場）にアジア6h下落 ≤ -40bp → 4時間リバウンド買い",free:false},
+  {cat:"コモディティ",sym:"XPTUSD(白金)",dir:"LONG",name:"platinum_gap_down_rev_h5d",span:"10年日足",n:70,wr:"57.1%",pf:"2.24",sp:"[23.49, 4.07, 1.22]",rule:"下窓-0.4%超スタート後に陽線引け（売り吸収）→ 5営業日買い",free:false},
+  {cat:"指数",sym:"USNAS100.I",dir:"LONG",name:"ndx_fomc_pre2d_h2d",span:"10年日足",n:79,wr:"63.3%",pf:"2.09",sp:"[1.68, 3.42, 1.43]",rule:"米FOMC声明発表の2営業日前エントリー→発表日引け決済（NY連銀プレドリフト）",free:false},
+  {cat:"指数",sym:"USNAS100.I",dir:"LONG",name:"ndx_post_opex_h5d",span:"10年日足",n:115,wr:"64.3%",pf:"2.02",sp:"[1.59, 3.25, 1.46]",rule:"毎月第3金曜（米オプション満期）通過後のガンマ解放 → 5営業日買い",free:false},
+  {cat:"コモディティ",sym:"COPPER(銅)",dir:"LONG",name:"copper_xlf_up15_h10d",span:"10年日足",n:100,wr:"65.0%",pf:"2.02",sp:"[1.38, 2.63, 1.75]",rule:"米金融セクターXLF +1.5%上昇（景気拡大シグナル）→ 銅を10営業日買い",free:false},
+  {cat:"コモディティ",sym:"NGAS(天然ガス)",dir:"SHORT",name:"ngas_dxy_up07_short_h10d",span:"10年日足",n:58,wr:"60.3%",pf:"1.96",sp:"[2.74, 2.02, 1.61]",rule:"ドル指数DXY +0.7%急騰 → 天然ガスを10営業日ショート",free:false},
+  {cat:"指数",sym:"JP225.I(日経)",dir:"SHORT",name:"jp225_fomc_post2d_short",span:"10年日足",n:70,wr:"55.7%",pf:"1.91",sp:"[2.34, 1.72, 1.85]",rule:"米FOMC発表翌日から日経225を2営業日ショート",free:false},
+  {cat:"仮想通貨",sym:"5コイン(GMO)",dir:"BOTH",name:"midwave_cme_gap_fade_72h",span:"2年1h足",n:263,wr:"60.1%",pf:"1.81",sp:"[1.54, 1.45, 3.16]",rule:"CME週末ギャップ（金曜21UTC→日曜22UTC）≥ 150bpを72時間逆張りフェード",free:false},
+  {cat:"仮想通貨",sym:"5コイン(GMO)",dir:"BOTH",name:"midwave_volmr_24h_z3_h12",span:"2年1h足",n:65,wr:"58.5%",pf:"1.81",sp:"[2.62, 1.73, 1.30]",rule:"24hボラ調整クロスセクショナルZ≥3.0で最弱買い・最強売り（12h保有）",free:false},
+  {cat:"指数",sym:"世界11資産",dir:"LONG",name:"global11_xsec_mr_bot2",span:"10年日足",n:118,wr:"54.2%",pf:"1.80",sp:"[1.75, 2.07, 1.53]",rule:"世界11非個別株資産の20日リターン下位2銘柄を20営業日買いリバランス",free:false},
+  {cat:"1h日中",sym:"XAUUSD(金)",dir:"SHORT",name:"gold_h08_drop40_short_h6h",span:"2年1h足",n:112,wr:"59.8%",pf:"1.68",sp:"[1.43, 2.51, 1.30]",rule:"08:00 UTC（ロンドン開場）にアジア6h下落 ≤ -40bp → 金を6時間ショート",free:false},
+  {cat:"指数",sym:"US500.I",dir:"LONG",name:"spx_vix_contango88_h10d",span:"10年日足",n:149,wr:"67.8%",pf:"1.64",sp:"[1.37, 1.36, 2.51]",rule:"VIX / VIX3M ≤ 0.88（先物コンタンゴ・ロールイールド局面）→ 10営業日買い",free:false},
+  {cat:"1h日中",sym:"XAGUSD(銀)",dir:"SHORT",name:"silver_vix_3h_up800_short",span:"2年1h足",n:76,wr:"46.1%",pf:"1.59",sp:"[1.18, 1.64, 1.90]",rule:"VIX 3時間急騰 ≥ +8%（リスクオフ換金売り）→ 銀を8時間ショート",free:false}
+];
+let curCat = "ALL";
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const rows = DATA.filter(r => (curCat==="ALL" || r.cat===curCat) && (!q || JSON.stringify(r).toLowerCase().includes(q)));
+  document.getElementById("tbody").innerHTML = rows.map(r => {
+    const dCls = r.dir==="SHORT"?"short":(r.dir==="DN"?"dn":"long");
+    const ruleHtml = r.free ? r.rule : `<span class="blur">${r.rule}</span> <span class="badge">Pro</span>`;
+    return `<tr>
+      <td><span class="badge">${r.cat}</span></td>
+      <td><strong>${r.sym}</strong></td>
+      <td class="${dCls}">${r.dir}</td>
+      <td><code>${r.name}</code></td>
+      <td>${r.span}</td>
+      <td>${r.n}</td>
+      <td>${r.wr}</td>
+      <td class="pf">${r.pf}</td>
+      <td>${r.sp}</td>
+      <td style="white-space:normal;min-width:280px">${ruleHtml}</td>
+    </tr>`;
+  }).join("");
+}
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); curCat = b.dataset.cat; render();
+}));
+document.getElementById("q").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

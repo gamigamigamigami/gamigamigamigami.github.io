@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI全自動化コピペ・プロンプト＆設計図ライブラリ｜AI Creator OS</title>
+<style>
+  :root{--bg:#0b0f19;--card:#111827;--border:#1f2937;--red:#ef231a;--cyan:#38bdf8;--green:#22c55e;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 72px}
+  a.back{color:var(--cyan);text-decoration:none;font-size:13px;font-weight:700}
+  h1{margin:12px 0 8px;font-size:clamp(22px,3.5vw,32px)}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  .pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+  .phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .badge{padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(34,197,94,.14);color:#86efac}
+  .badge.pro{background:rgba(239,35,26,.16);color:#fca5a5}
+  pre{margin:0;padding:14px;border-radius:10px;background:#0b0f19;border:1px solid var(--border);white-space:pre-wrap;font-size:13px;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .copy{padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:rgba(56,189,248,.14);color:#7dd3fc;font-weight:700;font-size:12px;cursor:pointer}
+  .locked{filter:blur(4px);user-select:none}
+  .cta{margin-top:26px;background:linear-gradient(135deg,#111827,#1e1b4b);border:1px solid rgba(239,35,26,.45);border-radius:16px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .btn{padding:12px 20px;border-radius:10px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← AI Creator OS ポータルへ戻る</a>
+  <h1>🤖 AI全自動化コピペ・プロンプト＆設計図ライブラリ</h1>
+  <p class="sub">AI Creator OSで実際に24時間稼働させている「高ブクマX図解・売れる有料note設計・厳格バックテスト検証」のコピペ用プロンプト集です。主要3本をそのまま無料で使えます。</p>
+
+  <article class="pcard">
+    <div class="phead">
+      <div><span class="badge">無料・コピペOK</span> <strong>① 高ブックマークX 4枚図解カルーセル生成プロンプト</strong></div>
+      <button class="copy" onclick="copyText('p1', this)">📋 コピー</button>
+    </div>
+    <pre id="p1">あなたはXでブックマーク数＞いいね数を連発する情報設計者です。
+テーマ「{ここにテーマを入力}」について、スマホで10秒で保存したくなる4枚スライド設計図を作ってください。
+・1枚目：【保存版】キャッチ＋悩みフック＋この4枚でわかる3ステップ一覧
+・2〜4枚目：各STEPの見出し（15字以内）＋具体手順（60字以内）＋「ここが最重要ポイント」赤枠1文
+・最後にX投稿本文（2行フック・URLなし）と、リプライ1件目のnote誘導文を出力すること。</pre>
+  </article>
+
+  <article class="pcard">
+    <div class="phead">
+      <div><span class="badge">無料・コピペOK</span> <strong>② 売れる有料note「無料試食6段構成」執筆プロンプト</strong></div>
+      <button class="copy" onclick="copyText('p2', this)">📋 コピー</button>
+    </div>
+    <pre id="p2">テーマ「{ここにテーマを入力}」の有料note（価格¥980）の構成と本文を作成してください。
+必須ルール：
+1. 無料部分の冒頭で「向いていない人・扱わない範囲」を正直に言い切る
+2. 失敗→突破の実測ストーリーを具体数字で書く（誇張・煽り禁止）
+3. 有料ライン直前に「本物のコピペ用プロンプト／設定を1個だけ無料試食」として公開する
+4. 有料部分の収録物チェックリスト（行数・個数つき）を明記してから <!--PAID--> で区切る
+5. 有料ライン直後の1節目に、すぐ使える完成物をそのまま置く。</pre>
+  </article>
+
+  <article class="pcard">
+    <div class="phead">
+      <div><span class="badge">無料・コピペOK</span> <strong>③ 偽エッジを弾く「Gate #2 3分割OOS検証」監査プロンプト</strong></div>
+      <button class="copy" onclick="copyText('p3', this)">📋 コピー</button>
+    </div>
+    <pre id="p3">以下のトレード手法をPythonで厳格バックテストしてください。
+・データ期間：日足は10年、1h足は2年（確定足クローズ→次足始値エントリー、ルックアヘッド厳禁）
+・往復スプレッド＋手数料を控除した上で、全期間を均等カレンダーで3分割する
+・合格基準：N ≥ 50、全期間 PF ≥ 1.35、最大勝ちトレード除外（Ex-Top1）PF ≥ 1.25、3分割すべて PF ≥ 1.15
+・1つでも未達なら容赦なく不採用（FAIL）と判定すること。</pre>
+  </article>
+
+  <article class="pcard">
+    <div class="phead">
+      <div><span class="badge pro">Pro限定</span> <strong>④ 24時間LaunchAgent全自動パイプライン設計＆監視テンプレート集（全12本）</strong></div>
+    </div>
+    <pre class="locked">macOS LaunchAgent + Python + Playwright で「毎朝トレンド取得→note自動執筆→4枚X図解→3時間睡眠BGM生成→YouTube/TikTok自動投稿」をエラー自動復旧付きで回す完全設定ファイルとソースコード...</pre>
+  </article>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:16px">🔓 Proプランで全プロンプト＆設定ファイル＋クオンツ全93戦略を解放</strong>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px">月額¥980・毎週アップデート追加・いつでも解約OK</div>
+    </div>
+    <a class="btn" href="https://buy.stripe.com/eVq14o6zneOM95X1po7EQ00" target="_blank" rel="noopener">AI Creator OS Pro を申し込む →</a>
+  </div>
+</div>
+
+<script>
+function copyText(id, btn){
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  const old = btn.textContent; btn.textContent = "✅ コピー済";
+  setTimeout(() => btn.textContent = old, 1500);
+}
+</script>
+</body>
+</html>

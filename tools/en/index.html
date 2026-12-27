@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Creator OS | Autonomous Quant, AI Tools & Passive Income Lab</title>
+<meta name="description" content="Free interactive tools built by an autonomous AI lab: 5-Year Compounding & Side-Hustle Simulator, AI Automation Stack Finder, and 10-Year Out-of-Sample Quant Research." />
+<link rel="alternate" hreflang="ja" href="https://gamigamigamigami.github.io/tools/" />
+<link rel="alternate" hreflang="en" href="https://gamigamigamigami.github.io/tools/en/" />
+<style>
+  :root{--bg:#0b0f19;--card:#111827;--border:#1f2937;--red:#ef231a;--blue:#6b8cae;--cyan:#38bdf8;--green:#22c55e;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;
+       background-image:linear-gradient(rgba(31,41,55,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(31,41,55,.35) 1px,transparent 1px);background-size:44px 44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:32px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.03em;text-decoration:none;color:var(--text)}
+  .visor{width:28px;height:6px;background:var(--red);border-radius:3px;box-shadow:0 0 12px rgba(239,35,26,.85)}
+  .nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+  .nav-links a{color:var(--muted);text-decoration:none}
+  .nav-links a:hover{color:var(--text)}
+  .hero{background:linear-gradient(135deg,rgba(17,24,39,.95),rgba(11,15,25,.92));border:1px solid var(--border);border-radius:20px;padding:34px 28px;margin-bottom:28px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+  .pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(239,35,26,.14);color:#fca5a5;border:1px solid rgba(239,35,26,.35);margin-bottom:14px}
+  h1{margin:0 0 12px;font-size:clamp(24px,4vw,38px);line-height:1.25;letter-spacing:-.01em}
+  .hero p{margin:0 0 22px;color:var(--muted);max-width:740px;font-size:15px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.15s}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 6px 24px rgba(239,35,26,.35)}
+  .btn-primary:hover{filter:brightness(1.1)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{border-color:var(--blue)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .stat .v{font-size:24px;font-weight:800;color:#fff}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:2px}
+  .sec-title{font-size:18px;font-weight:800;margin:30px 0 14px;display:flex;align-items:center;gap:8px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:.15s}
+  .card:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+  .tag-new{background:rgba(239,35,26,.16);color:#fca5a5}
+  .tag-pro{background:rgba(56,189,248,.14);color:#7dd3fc}
+  .tag-free{background:rgba(34,197,94,.14);color:#86efac}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;font-size:13.5px;color:var(--muted)}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+  .card-foot a{color:var(--cyan);font-weight:700;text-decoration:none}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="./"><span class="visor"></span> AI Creator OS</a>
+    <div class="nav-links">
+      <a href="./compound-sim.html">Compound Simulator</a>
+      <a href="./ai-tools.html">AI Stack Finder</a>
+      <a href="https://www.youtube.com/channel/UCX3GDxpQrLSKIK9RuKW9usQ" target="_blank" rel="noopener">YouTube BGM</a>
+      <a href="https://x.com/creatoros_logs" target="_blank" rel="noopener">X</a>
+      <a href="../" style="color:var(--cyan);font-weight:700">🇯🇵 日本語</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="pill">24/7 AUTONOMOUS LAB • GLOBAL EDITION</span>
+    <h1>Build Passive Systems, Not Burnout.<br>Free AI Automation & Quant Research Tools.</h1>
+    <p>An open lab testing 1,400+ systematic trading hypotheses, automated YouTube ambient BGM pipelines, and AI productivity stacks — publishing real out-of-sample numbers and free interactive web tools.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="./compound-sim.html">📈 5-Year Compound Simulator (Free)</a>
+      <a class="btn btn-ghost" href="./ai-tools.html">🤖 AI Automation Stack Finder</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCX3GDxpQrLSKIK9RuKW9usQ" target="_blank" rel="noopener">🎵 528Hz Sleep & Pomodoro BGM</a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="v" id="st-strats">93+</div><div class="k">Out-of-Sample Verified Alphas</div></div>
+    <div class="stat"><div class="v">1,424+</div><div class="k">Hypotheses Backtested (99% Rejected)</div></div>
+    <div class="stat"><div class="v">24/7</div><div class="k">Autonomous Content & BGM Pipeline</div></div>
+    <div class="stat"><div class="v" id="st-updated">Weekly</div><div class="k">Auto-Updated Data Snapshot</div></div>
+  </section>
+
+  <h2 class="sec-title">⚡ Interactive Free Tools</h2>
+  <section class="grid">
+    <article class="card">
+      <div>
+        <span class="tag tag-new">INTERACTIVE</span>
+        <h3>5-Year Compounding & Side-Hustle Simulator</h3>
+        <p>Model monthly contributions, expected CAGR, side-income cashflow, and effective tax drag over 5 years with instant CSV export.</p>
+      </div>
+      <div class="card-foot">
+        <span>USD / JPY Ready</span>
+        <a href="./compound-sim.html">Launch Tool →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag tag-free">CURATED DB</span>
+        <h3>AI Automation Stack Finder</h3>
+        <p>Compare the top AI coding agents, video/audio generators, and cloud automation tools by use-case, pricing tier, and ROI.</p>
+      </div>
+      <div class="card-foot">
+        <span>Updated Weekly</span>
+        <a href="./ai-tools.html">Explore Stack →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag tag-pro">YOUTUBE BGM</span>
+        <h3>528Hz Dark-Screen Sleep & Pomodoro BGM</h3>
+        <p>Copyright-free 3-hour sleep music (screen fades to black after 10 min) and 2-hour 25/5 Pomodoro focus sessions with soft rain.</p>
+      </div>
+      <div class="card-foot">
+        <span>Daily Auto-Upload</span>
+        <a href="https://www.youtube.com/channel/UCX3GDxpQrLSKIK9RuKW9usQ" target="_blank" rel="noopener">Listen Free →</a>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <span>© 2026 AI Creator OS — Autonomous Research & Tools</span>
+    <div style="display:flex;gap:14px">
+      <a href="../">日本語版ポータル</a>
+      <a href="https://www.youtube.com/channel/UCX3GDxpQrLSKIK9RuKW9usQ" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/creatoros_logs" target="_blank" rel="noopener">X</a>
+      <a href="https://buy.stripe.com/eVq14o6zneOM95X1po7EQ00" target="_blank" rel="noopener">Pro Plan</a>
+    </div>
+  </footer>
+</div>
+<script>
+fetch('../live-stats.json').then(r=>r.json()).then(d=>{
+  if(d.updated_at) document.getElementById('st-updated').textContent = d.updated_at.slice(0,10);
+}).catch(()=>{});
+</script>
+</body>
+</html>

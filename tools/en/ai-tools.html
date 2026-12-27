@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Automation Stack Finder (2026) | AI Creator OS</title>
+<meta name="description" content="Curated comparison of the best AI coding agents, video automation tools, and cloud hosting platforms for solo builders." />
+<style>
+  :root{--bg:#0b0f19;--card:#111827;--border:#1f2937;--red:#ef231a;--cyan:#38bdf8;--green:#22c55e;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1020px;margin:0 auto;padding:24px 16px 64px}
+  a{color:var(--cyan);text-decoration:none}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .fbtn{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:13px;font-weight:600}
+  .fbtn.active{background:var(--red);border-color:var(--red)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(56,189,248,.14);color:#7dd3fc}
+  .card h3{margin:6px 0 4px;font-size:17px}
+  .card p{margin:0;font-size:13.5px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="./">← AI Creator OS (EN)</a>
+    <a href="../ai-tools-compare.html">🇯🇵 日本語版</a>
+  </div>
+  <h1>🤖 AI Automation Stack Finder (2026)</h1>
+  <p style="color:var(--muted);font-size:14px">Battle-tested tools for building 24/7 autonomous content, quant research, and micro-SaaS workflows.</p>
+  <div class="filters">
+    <button class="fbtn active" onclick="render('all',this)">All</button>
+    <button class="fbtn" onclick="render('coding',this)">Coding Agents</button>
+    <button class="fbtn" onclick="render('media',this)">Video & Audio</button>
+    <button class="fbtn" onclick="render('infra',this)">Cloud & Automation</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const ITEMS = [
+  {cat:'coding', name:'Cursor / Windsurf', price:'Free – $20/mo', desc:'AI-native IDEs for shipping full-stack micro-SaaS and Python automation scripts in hours.', best:'Solo SaaS Builders'},
+  {cat:'coding', name:'Claude Code / Gemini CLI', price:'Usage / Pro', desc:'Autonomous terminal agents that edit codebases, run test suites, and deploy end-to-end.', best:'Autonomous Pipelines'},
+  {cat:'media', name:'FFmpeg + Pillow Pipeline', price:'$0 (Open Source)', desc:'Zero-cost programmatic rendering for 3-hour ambient BGM videos, shorts, and thumbnails.', best:'Zero-Cost Scale'},
+  {cat:'media', name:'ElevenLabs / Edge-TTS', price:'$0 – $22/mo', desc:'Natural voiceover synthesis for automated YouTube Shorts and TikTok faceless channels.', best:'Short-Form Video'},
+  {cat:'infra', name:'GitHub Pages + Actions', price:'$0', desc:'Free global CDN hosting for pSEO tool portals with weekly automated data updates.', best:'Free pSEO Hosting'},
+  {cat:'infra', name:'Stripe Payment Links', price:'3.6% per tx', desc:'Instant no-code subscription checkout for digital products and Pro tool tiers.', best:'Fast Monetization'},
+];
+function render(cat, btn){
+  if(btn){ document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  const list = cat==='all' ? ITEMS : ITEMS.filter(x=>x.cat===cat);
+  document.getElementById('grid').innerHTML = list.map(x=>`
+    <div class="card">
+      <div>
+        <span class="tag">${x.cat.toUpperCase()}</span>
+        <h3>${x.name}</h3>
+        <p>${x.desc}</p>
+      </div>
+      <div class="foot"><span>${x.price}</span><strong style="color:var(--green)">${x.best}</strong></div>
+    </div>
+  `).join('');
+}
+render('all');
+</script>
+</body>
+</html>

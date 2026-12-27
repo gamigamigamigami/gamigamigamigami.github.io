@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>5-Year Compounding & Side-Hustle Simulator | AI Creator OS</title>
+<meta name="description" content="Free interactive 5-year compounding simulator combining starting capital, monthly contributions, side-hustle cashflow, and effective tax drag." />
+<style>
+  :root{--bg:#0b0f19;--card:#111827;--border:#1f2937;--red:#ef231a;--cyan:#38bdf8;--green:#22c55e;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+  a{color:var(--cyan);text-decoration:none}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  h1{margin:0 0 8px;font-size:26px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b0f19;color:#fff;font-size:15px;margin-bottom:12px}
+  .kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+  .kpi{background:#0b0f19;border:1px solid var(--border);border-radius:10px;padding:12px}
+  .kpi .v{font-size:22px;font-weight:800;color:var(--green)}
+  .kpi .k{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px;border-bottom:1px solid var(--border);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  .btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--red);color:#fff;font-weight:700;border:none;cursor:pointer;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="./">← AI Creator OS (EN)</a>
+    <a href="../compound-tax-pro.html">🇯🇵 日本語版</a>
+  </div>
+  <h1>📈 5-Year Compounding & Side-Hustle Simulator</h1>
+  <p class="sub">Combine starting capital, monthly deposits, side-income cashflow, annual return rate, and effective tax drag.</p>
+  <div class="grid">
+    <div class="card">
+      <label>Starting Capital ($)</label>
+      <input id="init" type="number" value="5000" min="0" step="500" oninput="calc()" />
+      <label>Monthly Contribution + Side-Hustle ($/mo)</label>
+      <input id="monthly" type="number" value="500" min="0" step="50" oninput="calc()" />
+      <label>Expected Annual Return (%)</label>
+      <input id="rate" type="number" value="18" min="0" max="200" step="1" oninput="calc()" />
+      <label>Effective Tax Rate on Gains (%)</label>
+      <input id="tax" type="number" value="20" min="0" max="55" step="1" oninput="calc()" />
+      <button class="btn" onclick="exportCSV()">⬇ Download 5-Year CSV</button>
+    </div>
+    <div class="card">
+      <div class="kpi-row">
+        <div class="kpi"><div class="v" id="out-final">$0</div><div class="k">Year 5 Net Worth (After Tax)</div></div>
+        <div class="kpi"><div class="v" id="out-gain" style="color:var(--cyan)">$0</div><div class="k">Total Net Profit</div></div>
+      </div>
+      <table>
+        <thead><tr><th>Year</th><th>Invested</th><th>Gross Value</th><th>After-Tax Net</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+let rows = [];
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+function calc(){
+  const init = Number(document.getElementById('init').value)||0;
+  const mo = Number(document.getElementById('monthly').value)||0;
+  const r = (Number(document.getElementById('rate').value)||0)/100/12;
+  const tax = (Number(document.getElementById('tax').value)||0)/100;
+  let bal = init, inv = init;
+  rows = [];
+  for(let y=1;y<=5;y++){
+    for(let m=0;m<12;m++){ bal = bal*(1+r) + mo; inv += mo; }
+    const gain = Math.max(0, bal - inv);
+    const net = inv + gain*(1-tax);
+    rows.push({y, inv, bal, net});
+  }
+  const last = rows[rows.length-1];
+  document.getElementById('out-final').textContent = fmt(last.net);
+  document.getElementById('out-gain').textContent = fmt(last.net - last.inv);
+  document.getElementById('tbody').innerHTML = rows.map(x=>
+    `<tr><td>Year ${x.y}</td><td>${fmt(x.inv)}</td><td>${fmt(x.bal)}</td><td><strong>${fmt(x.net)}</strong></td></tr>`
+  ).join('');
+}
+function exportCSV(){
+  const csv = 'Year,Invested_USD,Gross_USD,AfterTaxNet_USD\n' + rows.map(x=>`${x.y},${Math.round(x.inv)},${Math.round(x.bal)},${Math.round(x.net)}`).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download = '5year-compound-sim.csv';
+  a.click();
+}
+calc();
+</script>
+</body>
+</html>
